@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YojanaMitra | Government Scheme Finder</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6faf6;
+      color: #173e2b;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 6%;
+      background: white;
+      box-shadow: 0 2px 12px #143c2b10;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .logo { font-size: 25px; font-weight: 800; color: #087346; }
+    .logo small { display: block; font-size: 10px; color: #64786b; }
+
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: #355847;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    nav a:hover { color: #079451; }
+
+    .login {
+      background: #086b49;
+      color: white;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .hero {
+      margin: 24px auto;
+      width: 90%;
+      min-height: 350px;
+      border-radius: 22px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      gap: 25px;
+      background: linear-gradient(120deg, #e5f6e9, #f5fff5 70%, #d9f2df);
+      overflow: hidden;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 13px;
+      background: white;
+      border: 1px solid #d6ebdb;
+      border-radius: 30px;
+      color: #18734a;
+      font-size: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4vw, 49px);
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span { color: #079451; }
+    .hero p { color: #567060; line-height: 1.8; max-width: 470px; }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+    .btn {
+      display: inline-block;
+      border: 0;
+      cursor: pointer;
+      padding: 13px 18px;
+      border-radius: 9px;
+      background: #08764b;
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn.light { background: white; color: #08764b; border: 1px solid #b9d9c3; }
+
+    .family {
+      text-align: center;
+      position: relative;
+      padding: 28px 10px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, #c4edcc 0%, #e4f8e7 55%, transparent 72%);
+    }
+
+    .family-art { font-size: clamp(100px, 15vw, 170px); line-height: 1.3; }
+    .floating {
+      display: inline-block;
+      background: white;
+      color: #167349;
+      border-radius: 30px;
+      padding: 9px 13px;
+      margin: 5px;
+      font-size: 11px;
+      box-shadow: 0 5px 18px #174b3012;
+    }
+
+    section { width: 90%; margin: 35px auto; }
+    .section-heading { margin-bottom: 7px; font-size: 25px; }
+    .subtitle { color: #718176; font-size: 13px; margin-bottom: 20px; }
+
+    .features, .schemes {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: white;
+      padding: 21px;
+      border: 1px solid #e1ebe3;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px #16452b08;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 26px #16452b13;
+    }
+
+    .icon {
+      width: 39px; height: 39px;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: #e1f5e7;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 { font-size: 16px; margin-bottom: 9px; }
+    .card p { font-size: 12px; color: #708074; line-height: 1.7; }
+    .scheme-card { border-top: 3px solid #70c58a; }
+    .scheme-card h3 { margin: 10px 0; }
+    .scheme-card a { display: inline-block; margin-top: 13px; color: #08764b; font-size: 12px; font-weight: bold; }
+
+    .bottom-banner {
+      margin: 40px auto;
+      width: 90%;
+      padding: 30px;
+      border-radius: 20px;
+      color: white;
+      background: linear-gradient(120deg, #07583f, #087b54);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .bottom-banner p { color: #d2eee0; margin-top: 8px; font-size: 13px; }
+    .bottom-banner .btn { background: white; color: #086b49; white-space: nowrap; }
+
+    footer { padding: 25px; text-align: center; color: #6a7c70; font-size: 12px; }
+
+    @media (max-width: 850px) {
+      header { flex-wrap: wrap; }
+      nav { gap: 12px; }
+      .hero { grid-template-columns: 1fr; padding: 28px; }
+      .features, .schemes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .family-art { font-size: 110px; }
+    }
+
+    @media (max-width: 520px) {
+      header { padding: 14px 5%; }
+      nav { width: 100%; }
+      .hero { width: 92%; padding: 23px; }
+      section, .bottom-banner { width: 92%; }
+      .features, .schemes { grid-template-columns: 1fr; }
+      .bottom-banner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">🌿 YojanaMitra<small>Sahi Yojana · Behtar Kal</small></div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#schemes">Schemes</a>
+      <a href="#eligibility">Eligibility Checker</a>
+      <a href="#assistant">AI Assistant</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="login" href="#assistant">Login ↗</a>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div>
+        <div class="tag">🇮🇳 Government Schemes · One Platform</div>
+        <h1>AI-Powered Government <span>Scheme Finder</span></h1>
+        <p>YojanaMitra helps you find the right government schemes based on your eligibility. Ask in Hindi or English, check your eligibility, and get official information with trusted sources.</p>
+        <div class="actions">
+          <a class="btn" href="#eligibility">Check My Eligibility →</a>
+          <a class="btn light" href="#assistant">✦ Ask a Question</a>
+        </div>
+      </div>
+
+      <div class="family">
+        <div class="floating">PM-KISAN</div>
+        <div class="floating">Ayushman Bharat</div>
+        <div class="floating">Ujjwala Yojana</div>
+        <div class="family-art"><img height="300px" src="https://www.tastingtable.com/img/gallery/everything-you-need-to-know-about-mustard-oil/the-economic-profile-and-future-of-mustard-oil-1664635121.jpg" alt="" srcset=""></div>
+        <div class="floating">Sukanya Samriddhi</div>
+        <div class="floating">Jan Dhan Yojana</div>
+      </div>
+    </div>
+
+    <section>
+      <div class="features">
+        <div class="card">
+          <div class="icon">🤖</div>
+          <h3>Ask in Hindi or English</h3>
+          <p>Get answers about government schemes in simple language.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🎯</div>
+          <h3>Check Your Eligibility</h3>
+          <p>Enter your details and explore schemes you may qualify for.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🧠</div>
+          <h3>AI + Machine Learning</h3>
+          <p>A foundation for smarter scheme discovery and recommendations.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🛡️</div>
+          <h3>Official Sources</h3>
+          <p>Find scheme information and visit official government portals.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="schemes">
+      <h2 class="section-heading">🇮🇳 Popular Government Schemes</h2>
+      <p class="subtitle">Explore some beneficial schemes for you and your family.</p>
+      <div class="schemes">
+        <div class="card scheme-card">
+          <div class="icon">🌾</div><h3>PM-KISAN</h3>
+          <p>Financial support for eligible farmer families.</p>
+          <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener">Learn More ↗</a>
+        </div>
+        <div class="card scheme-card">
+          <div class="icon">🏥</div><h3>Ayushman Bharat PM-JAY</h3>
+          <p>Health coverage for eligible beneficiaries.</p>
+          <a href="https://pmjay.gov.in/" target="_blank" rel="noopener">Learn More ↗</a>
+        </div>
+        <div class="card scheme-card">
+          <div class="icon">🔥</div><h3>PM Ujjwala Yojana</h3>
+          <p>LPG connections for eligible households.</p>
+          <a href="https://www.pmuy.gov.in/" target="_blank" rel="noopener">Learn More ↗</a>
+        </div>
+        <div class="card scheme-card">
+          <div class="icon">👵</div><h3>Atal Pension Yojana</h3>
+          <p>A pension savings scheme for eligible subscribers.</p>
+          <a href="https://www.npscra.nsdl.co.in/" target="_blank" rel="noopener">Learn More ↗</a>
+        </div>
+      </div>
+    </section>
+
+
+  <h2 class="section-heading">🎯 Check Your Eligibility</h2>
+  <p class="subtitle">
+    Enter your details to discover government schemes you may qualify for.
+  </p>
+
+  <div class="card" style="max-width:750px;margin:auto;">
+    <form id="eligibilityForm">
+      <label for="age">Your age</label>
+      <input id="age" type="number" min="1" max="120"
+        placeholder="Enter your age" required>
+
+      <label for="occupation">Your occupation</label>
+      <select id="occupation" required>
+        <option value="">Select occupation</option>
+        <option value="farmer">Farmer</option>
+        <option value="student">Student</option>
+        <option value="employed">Salaried / Employed</option>
+        <option value="business">Self-employed / Business</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label for="income">Annual family income</label>
+      <select id="income" required>
+        <option value="">Select annual income</option>
+        <option value="low">Below ₹1 lakh</option>
+        <option value="middle">₹1 lakh – ₹2.5 lakh</option>
+        <option value="high">₹2.5 lakh – ₹5 lakh</option>
+        <option value="above">Above ₹5 lakh</option>
+      </select>
+
+      <label for="state">Your state</label>
+      <select id="state" required>
+        <option value="">Select state</option>
+        <option value="Uttar Pradesh">Uttar Pradesh</option>
+        <option value="Bihar">Bihar</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Rajasthan">Rajasthan</option>
+        <option value="Other">Other state</option>
+      </select>
+
+      <button class="btn" type="submit" style="margin-top:20px;">
+        Find Possible Schemes →
+      </button>
+    </form>
+
+    <div id="results" aria-live="polite" style="margin-top:24px;"></div>
+  </div>
+
+<style>
+  #eligibilityForm {
+    display: grid;
+    gap: 10px;
+  }
+
+  #eligibilityForm label {
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 8px;
+  }
+
+  #eligibilityForm input,
+  #eligibilityForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cddfd1;
+    border-radius: 9px;
+    background: #fff;
+    color: #173e2b;
+    font-size: 14px;
+  }
+
+  .result-item {
+    padding: 15px;
+    margin-top: 12px;
+    border: 1px solid #d7e8da;
+    background: #f4fbf5;
+    border-radius: 12px;
+  }
+
+  .result-item h3 {
+    margin-bottom: 7px;
+    font-size: 16px;
+  }
+
+  .result-item p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #526b5a;
+  }
+
+  .result-item a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #08764b;
+    font-weight: bold;
+  }
+</style>
+
+<script>
+  const eligibilityForm = document.getElementById("eligibilityForm");
+
+  eligibilityForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const age = Number(document.getElementById("age").value);
+    const occupation = document.getElementById("occupation").value;
+    const income = document.getElementById("income").value;
+    const state = document.getElementById("state").value;
+    const results = document.getElementById("results");
+
+    if (!age || age < 1 || age > 120 ||
+        !occupation || !income || !state) {
+      results.innerHTML = "<p>Please fill in all details correctly.</p>";
+      return;
+    }
+
+    let schemes = [];
+
+    if (occupation === "farmer") {
+      schemes.push({
+        name: "🌾 PM-KISAN",
+        detail: "For eligible farmer families. Land records and other scheme conditions apply.",
+        link: "https://pmkisan.gov.in/"
+      });
+    }
+
+    if (age >= 18) {
+      schemes.push({
+        name: "🏦 Pradhan Mantri Jan Dhan Yojana",
+        detail: "Explore basic banking services and account options.",
+        link: "https://pmjdy.gov.in/"
+      });
+    }
+
+    if (age >= 18 && age <= 40) {
+      schemes.push({
+        name: "👵 Atal Pension Yojana",
+        detail: "Explore pension scheme conditions, including current joining and account rules.",
+        link: "https://www.npscra.nsdl.co.in/"
+      });
+    }
+
+    schemes.push({
+      name: "🏥 Ayushman Bharat PM-JAY",
+      detail: "Check whether your family is covered under the scheme's beneficiary criteria.",
+      link: "https://pmjay.gov.in/"
+    });
+
+    if (income === "low" || income === "middle") {
+      schemes.push({
+        name: "🔥 Pradhan Mantri Ujjwala Yojana",
+        detail: "Check current household eligibility and application requirements.",
+        link: "https://www.pmuy.gov.in/"
+      });
+    }
+
+    results.innerHTML = `
+      <h3>Possible schemes to explore</h3>
+      <p>Based on your answers, these schemes may be worth checking:</p>
+      ${schemes.map(scheme => `
+        <div class="result-item">
+          <h3>${scheme.name}</h3>
+          <p>${scheme.detail}</p>
+          <a href="${scheme.link}" target="_blank" rel="noopener">
+            Check official website ↗
+          </a>
+        </div>
+      `).join("")}
+      <p style="font-size:12px;margin-top:16px;color:#64786b;">
+        These are preliminary suggestions, not confirmed eligibility.
+        State, income and other scheme-specific rules may apply.
+        Verify the latest requirements on official websites.
+      </p>
+    `;
+  });
+</script>
+
+    </section>
+
+    <div class="bottom-banner" id="about">
+      <div>
+        <h2>Your Government Scheme Assistant</h2>
+        <p>Helping you discover benefits and official information in one place.</p>
+      </div>
+      <a class="btn" href="#schemes">Start Now →</a>
+    </div>
+  </main>
+
+  <footer>© 2026 YojanaMitra · Student Project Demo · Always verify details on official websites.</footer>
+</body>
+</html>
+
